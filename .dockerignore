@@ -1,0 +1,9 @@
+.git
+.gitignore
+.venv
+.env
+data
+__pycache__
+.pytest_cache
+.DS_Store
+*.pyc
