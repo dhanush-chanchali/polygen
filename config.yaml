@@ -1,0 +1,60 @@
+# One entry per provider. Adding a provider = one file in app/providers/ + one entry here.
+# models: only for services with no usable model-list API for that task.
+# prefer: model picked by default / on fallback, per task (first regex that matches).
+providers:
+  groq:
+    {label: Groq, group: Free tier, adapter: groq, env: GROQ_API_KEY, base_url: https://api.groq.com/openai/v1, price_prefix: '',
+     prefer: {text: [gpt-oss-120b, llama-3.3-70b, gpt-oss-20b], vision: [qwen3, llama-4], stt: [whisper-large-v3-turbo], tts: [orpheus-v1-english]},
+     prices: {whisper-large-v3-turbo: {per_hour: 0.04}, whisper-large-v3: {per_hour: 0.111}, canopylabs/orpheus-v1-english: {per_mchar: 22}, canopylabs/orpheus-arabic-saudi: {per_mchar: 40}}}
+  openai:
+    {label: OpenAI, group: Proprietary, adapter: openai, env: OPENAI_API_KEY, base_url: https://api.openai.com/v1, price_prefix: openai,
+     prefer: {text: [mini$, mini, '^gpt'], vision: [mini$, mini], stt: [mini-transcribe, whisper], tts: [mini-tts, tts-1$], imagegen: [image.*mini, image]}}
+  anthropic:
+    {label: Anthropic, group: Proprietary, adapter: anthropic, env: ANTHROPIC_API_KEY, base_url: https://api.anthropic.com/v1, price_prefix: anthropic,
+     prefer: {text: [haiku, sonnet], vision: [haiku, sonnet]}}
+  gemini:
+    {label: Google Gemini, group: Proprietary, adapter: gemini, env: GEMINI_API_KEY, base_url: https://generativelanguage.googleapis.com/v1beta, price_prefix: google,
+     prefer: {text: ['3.5-flash-lite$', flash-lite, flash], vision: ['3.5-flash-lite$', flash-lite, flash], stt: ['3.5-flash-lite$', flash-lite, flash], tts: [3.8-flash-lite-tts, flash.*tts], imagegen: [flash-lite-image, image, banana], videogen: [omni]}}
+  xai:
+    {label: xAI, group: Proprietary, adapter: xai, env: XAI_API_KEY, base_url: https://api.x.ai/v1, price_prefix: x-ai,
+     prefer: {text: [fast, grok], vision: [fast, grok], imagegen: [image], videogen: [video]}}
+  mistral:
+    {label: Mistral, group: Proprietary, adapter: mistral, env: MISTRAL_API_KEY, base_url: https://api.mistral.ai/v1, price_prefix: mistralai,
+     prefer: {text: [small-latest, small], vision: [small-latest, small], stt: [voxtral-mini]}}
+  cohere:
+    {label: Cohere, group: Proprietary, adapter: cohere, env: COHERE_API_KEY, base_url: https://api.cohere.ai/compatibility/v1, price_prefix: cohere,
+     prefer: {text: [command-a, command], vision: [vision]}}
+  deepseek:
+    {label: DeepSeek, group: Proprietary, adapter: deepseek, env: DEEPSEEK_API_KEY, base_url: https://api.deepseek.com, price_prefix: deepseek,
+     prefer: {text: [chat, flash]}}
+  openrouter:
+    {label: OpenRouter, group: Aggregators and media, adapter: openrouter, env: OPENROUTER_API_KEY, base_url: https://openrouter.ai/api/v1, price_prefix: '',
+     prefer: {text: ['nemotron-3-ultra.*:free$', ':free$'], vision: ['nemotron-3.5-super-vl:free$', ':free$'], imagegen: [flash.*image, image]}}
+  huggingface:
+    {label: Hugging Face, group: Aggregators and media, adapter: huggingface, env: HF_API_KEY, base_url: https://router.huggingface.co/v1,
+     prefer: {text: [gpt-oss-20b, Llama-3.1-8B, Llama], vision: [VL]},
+     models: {imagegen: [black-forest-labs/FLUX.1-schnell, stabilityai/stable-diffusion-xl-base-1.0], stt: [openai/whisper-large-v3-turbo, openai/whisper-large-v3]}}
+  elevenlabs:
+    {label: ElevenLabs, group: Aggregators and media, adapter: elevenlabs, env: ELEVENLABS_API_KEY, base_url: https://api.elevenlabs.io/v1,
+     prefer: {tts: [flash, turbo]}, models: {stt: [scribe_v2, scribe_v1]}}
+  runway:
+    {label: Runway, group: Aggregators and media, adapter: runway, env: RUNWAY_API_KEY, base_url: https://api.dev.runwayml.com/v1,
+     models: {videogen: [gen4.5, veo3.1_fast, veo3.1]}}
+  ollama:
+    {label: Ollama (this laptop), group: Extras without a key, adapter: ollama, base_url: http://127.0.0.1:11434/v1, free: true,
+     prefer: {text: ['llama3.2:3b', llama3.2, qwen], vision: [moondream, llava, vl]}}
+  local:
+    {label: Local tools (this laptop), group: Extras without a key, adapter: local, base_url: '', free: true,
+     models: {stt: [whisper-base.en], tts: [macos-say], videogen: [storyboard-slideshow]}}
+  pollinations:
+    {label: Pollinations, group: Extras without a key, adapter: pollinations, base_url: https://image.pollinations.ai, free: true,
+     models: {imagegen: [flux]}}
+
+# Order tried when the chosen provider fails. Unconfigured ones are skipped.
+fallback:
+  text: [groq, gemini, mistral, openrouter, cohere, deepseek, openai, anthropic, xai, huggingface, ollama]
+  vision: [groq, gemini, mistral, openrouter, openai, anthropic, xai, cohere, ollama]
+  stt: [groq, elevenlabs, mistral, openai, huggingface, gemini, local]
+  tts: [groq, elevenlabs, gemini, openai, local]
+  imagegen: [huggingface, openai, gemini, xai, openrouter, pollinations]
+  videogen: [runway, gemini, xai, local]

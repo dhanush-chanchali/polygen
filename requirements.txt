@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+httpx
+pyyaml
+python-dotenv
+python-multipart
+imageio-ffmpeg
+pillow
+pytest
+# Optional: offline speech to text (needs Python 3.14 or older)
+faster-whisper; python_version < "3.15"

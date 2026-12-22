@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PolyGen: one portal, every model</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%232446d8' d='M12 1l9.5 5.5v11L12 23l-9.5-5.5v-11z'/%3E%3Cpath fill='%23fff' d='M12 7l4.3 2.5v5L12 17l-4.3-2.5v-5z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/app.css"><script>document.documentElement.dataset.theme = localStorage.theme || "";</script></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="m1" d="M12 1l9.5 5.5v11L12 23l-9.5-5.5v-11z"/><path class="m2" d="M12 7l4.3 2.5v5L12 17l-4.3-2.5v-5z"/></svg><h1>PolyGen</h1></div>
+ <nav id="nav" aria-label="Main"><button data-v="studio" class="on">Studio</button><button data-v="flow">Workflow</button><button data-v="history">History</button><button data-v="providers">Providers</button></nav>
+ <button id="ready" class="ready" title="Open Providers"></button><button id="theme" class="icon" aria-label="Switch between light and dark"></button>
+</header>
+
+<main id="studio" class="view split">
+ <form id="form" class="panel">
+  <div class="scroll">
+   <div class="seg" id="modality" role="group" aria-label="Modality"></div>
+   <label class="field">Task<select id="task"></select></label>
+   <label class="field" id="langBox">Translate into<select id="language"><option>Hindi<option>Telugu<option>English<option>Tamil<option>French<option>Spanish<option>German<option>Japanese<option>Arabic</select></label>
+   <div id="fileBox" class="field"><label class="drop" id="drop"><input type="file" id="file"><span class="dropicon"></span><b id="fileLabel"></b><span id="fileHint"></span></label><button type="button" id="rec">Record from microphone</button><div id="preview"></div></div>
+   <label class="field"><span id="promptLabel">Prompt</span><textarea id="prompt" rows="5"></textarea></label>
+   <div class="row between"><button type="button" class="quiet" id="sumInput">Summarise input</button><span class="hint" id="count"></span></div>
+   <details id="insBox"><summary>Custom instructions</summary><textarea id="instruction" rows="3" aria-label="Custom instructions" placeholder="For example: reply as a table, in simple English"></textarea></details>
+   <fieldset><legend>Models</legend><div id="slots"></div>
+    <div class="row"><button type="button" id="add">Add model</button><button type="button" id="three">Compare 3</button></div>
+    <div class="row auto"><span class="hint">Pick for me</span><button type="button" class="quiet" id="cheap">Cheapest</button><button type="button" class="quiet" id="fast">Fastest</button></div>
+    <p id="why" class="hint" aria-live="polite"></p></fieldset>
+   <details><summary>Failure handling</summary>
+    <label class="check"><input type="checkbox" id="fallback" checked> If a model fails, use the next one and show it</label>
+    <label class="field">Test a failure<select id="simulate"><option value="">Off</option><option value="rate_limit">Rate limit</option><option value="timeout">Timeout</option><option value="missing_key">Missing key</option></select></label></details>
+  </div>
+  <div class="foot"><button class="primary" id="run"><span id="runLabel">Run</span><kbd>⌘ ↵</kbd></button></div>
+ </form>
+ <section class="stage">
+  <div class="tools"><h2 id="stageTitle">Results</h2><label for="limit">Summary length</label><input type="range" id="limit" min="25" max="500" value="100"><span class="num"><input type="number" id="limitN" min="25" max="500" value="100" aria-label="Summary length in words">words</span></div>
+  <div id="inputSummary"></div><div id="versus"></div><div id="results" class="grid"></div>
+ </section>
+</main>
+
+<main id="flow" class="view split" hidden>
+ <div class="panel"><div class="scroll"><div><h2>Speech to video</h2><p class="hint">One recording becomes a transcript, a summary, an image and a video.</p></div>
+  <div class="field"><label class="drop"><input type="file" id="flowFile" accept="audio/*"><span class="dropicon"></span><b id="flowName">Choose an audio file</b><span>MP3, WAV or M4A, up to 50 MB</span></label><button type="button" id="flowRec">Record from microphone</button></div>
+  <label class="field">Or type the text<textarea id="flowText" rows="5"></textarea></label></div>
+  <div class="foot"><button class="primary" id="flowRun">Run the workflow</button></div></div>
+ <ol id="steps"></ol></main>
+
+<main id="history" class="view mid" hidden><div class="tools"><h2>History</h2><button id="clear">Clear history</button></div><div id="hist"></div></main>
+<main id="providers" class="view mid" hidden><div class="tools"><div><h2>Providers</h2><p class="hint">Keys stay in the server's .env file and are never sent to this page.</p></div><button id="refresh">Check again</button></div><div id="prov"></div></main>
+<script src="/static/app.js"></script></body></html>
